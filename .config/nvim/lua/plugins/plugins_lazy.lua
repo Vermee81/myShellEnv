@@ -21,6 +21,11 @@ return {
         "MunifTanjim/nui.nvim",
       },
       opts = {
+        filesystem = {
+           filtered_items = {
+             visible = true,
+           },
+        },
         event_handlers = {
           {
               event = "file_open_requested",
@@ -31,6 +36,12 @@ return {
         },
       },
       cmd = "Neotree",
+    },
+    { "neoclide/coc.nvim",
+        branch = "release",
+        init = function()
+            vim.g.coc_global_extensions = { "coc-pyright", "coc-rust-analyzer" }
+        end,
     },
     {
     "nvim-lualine/lualine.nvim",
@@ -96,10 +107,21 @@ return {
         })
     end,
     },
+    -- rust
+    {
+        "rust-lang/rust.vim",
+        ft = "rust",
+        init = function()
+            vim.g.rustfmt_autosave = 1
+        end,
+    },
     -- git
     {
     "lewis6991/gitsigns.nvim",
     config = true,
     event = { "BufReadPre", "BufNewFile" },
+    },
+    {
+    "ThePrimeagen/vim-be-good",
     },
 }
