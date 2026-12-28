@@ -37,7 +37,12 @@ return {
       },
       cmd = "Neotree",
     },
-    { 'neoclide/coc.nvim', branch = 'release', },
+    { "neoclide/coc.nvim",
+        branch = "release",
+        init = function()
+            vim.g.coc_global_extensions = { "coc-pyright", "coc-rust-analyzer" }
+        end,
+    },
     {
     "nvim-lualine/lualine.nvim",
     dependencies = {
