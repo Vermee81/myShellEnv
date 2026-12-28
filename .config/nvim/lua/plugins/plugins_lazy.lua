@@ -37,6 +37,7 @@ return {
       },
       cmd = "Neotree",
     },
+    { 'neoclide/coc.nvim', branch = 'release', },
     {
     "nvim-lualine/lualine.nvim",
     dependencies = {
