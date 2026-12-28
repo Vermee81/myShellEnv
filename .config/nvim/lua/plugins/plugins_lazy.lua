@@ -116,4 +116,7 @@ return {
     config = true,
     event = { "BufReadPre", "BufNewFile" },
     },
+    {
+    "ThePrimeagen/vim-be-good",
+    },
 }
